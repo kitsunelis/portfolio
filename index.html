@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Елизавета Корсакова — Портфолио</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --purple: #7C3AED;
+    --violet: #A855F7;
+    --pink: #EC4899;
+    --teal: #14B8A6;
+    --bg: #FAFAFA;
+    --dark: #18181B;
+    --gray: #71717A;
+    --light: #F4F4F5;
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--dark); overflow-x: hidden; }
+
+  .topnav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: rgba(250,250,250,0.9); backdrop-filter: blur(16px);
+    border-bottom: 1px solid #e4e4e7;
+    padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .topnav .logo {
+    font-weight: 800; font-size: 1rem;
+    background: linear-gradient(90deg, var(--purple), var(--pink));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .topnav nav { display: flex; gap: 4px; }
+  .topnav nav a {
+    font-size: 0.78rem; font-weight: 500; color: var(--gray);
+    text-decoration: none; padding: 6px 10px; border-radius: 20px; transition: all 0.2s;
+  }
+  .topnav nav a:hover { background: var(--light); color: var(--dark); }
+
+  .section {
+    min-height: 100vh; padding: 110px 24px 80px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .label {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--purple); margin-bottom: 10px;
+  }
+  .section h2 { font-size: 1.9rem; font-weight: 800; text-align: center; margin-bottom: 12px; }
+  .section .sub { color: var(--gray); text-align: center; font-size: 0.92rem; margin-bottom: 40px; max-width: 480px; line-height: 1.6; }
+  .divider { width: 50px; height: 4px; background: linear-gradient(90deg, var(--purple), var(--pink)); border-radius: 2px; margin: 0 auto 36px; }
+
+  /* HERO */
+  #hero {
+    background: linear-gradient(160deg, #f5f3ff 0%, #fdf2f8 50%, #f0fdfa 100%);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content: ''; position: absolute; top: -100px; right: -100px;
+    width: 350px; height: 350px; border-radius: 50%;
+    background: radial-gradient(circle, #a855f718, transparent 70%);
+  }
+  .avatar-wrap { position: relative; display: inline-block; margin-bottom: 24px; }
+  .avatar-ring {
+    width: 110px; height: 110px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--pink), var(--teal));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 46px; margin: 0 auto;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .status-dot {
+    position: absolute; bottom: 4px; right: 4px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: #22c55e; border: 3px solid white;
+  }
+  #hero h1 { font-size: 2.4rem; font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
+  .gradient-text {
+    background: linear-gradient(90deg, var(--purple), var(--pink));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  #hero .role { font-size: 1rem; color: var(--gray); margin-bottom: 16px; font-weight: 500; }
+  .format-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(90deg, #7c3aed11, #ec489911);
+    border: 1.5px solid #7c3aed33; color: var(--purple);
+    font-size: 0.82rem; font-weight: 600;
+    padding: 8px 18px; border-radius: 20px; margin-bottom: 28px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .chip {
+    background: white; border: 1.5px solid #e4e4e7;
+    border-radius: 30px; padding: 8px 16px;
+    font-size: 0.83rem; font-weight: 500;
+    box-shadow: 0 2px 8px #0000000a; transition: all 0.2s;
+  }
+  .chip:hover { border-color: var(--purple); transform: translateY(-2px); }
+
+  /* НАПРАВЛЕНИЯ */
+  #dirs { background: white; }
+  .dirs-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px; width: 100%; max-width: 840px;
+  }
+  .dir-card {
+    background: var(--bg); border: 1.5px solid #e4e4e7;
+    border-radius: 18px; padding: 24px 18px; text-align: center;
+    transition: all 0.25s; position: relative; overflow: hidden;
+  }
+  .dir-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: linear-gradient(90deg, var(--purple), var(--pink));
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .dir-card:hover { border-color: #a855f744; transform: translateY(-5px); box-shadow: 0 16px 36px #7c3aed10; }
+  .dir-card:hover::before { opacity: 1; }
+  .dir-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+  .dir-card h3 { font-size: 0.92rem; font-weight: 700; margin-bottom: 6px; }
+  .dir-card p { font-size: 0.78rem; color: var(--gray); line-height: 1.5; }
+
+  /* ОПЫТ */
+  #exp { background: linear-gradient(160deg, #f5f3ff 0%, #fdf2f8 100%); }
+  .exp-card {
+    background: white; border-radius: 22px; padding: 32px;
+    max-width: 660px; width: 100%;
+    box-shadow: 0 8px 40px #7c3aed0e; border: 1.5px solid #e4e4e7;
+  }
+  .exp-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+  .exp-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--purple), var(--violet));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .exp-header h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+  .exp-header .place { font-size: 0.8rem; color: var(--gray); line-height: 1.4; }
+  .period-tag {
+    display: inline-block; background: #f0fdf4; color: #16a34a;
+    border: 1px solid #bbf7d0; font-size: 0.76rem; font-weight: 600;
+    padding: 4px 12px; border-radius: 20px; margin-bottom: 18px;
+  }
+  .duties { display: flex; flex-direction: column; gap: 10px; }
+  .duty {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: var(--bg); border-radius: 12px; padding: 12px 14px;
+  }
+  .duty-dot {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: linear-gradient(135deg, #f5f3ff, #fdf2f8);
+    border: 1.5px solid #e4e4e7;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; flex-shrink: 0;
+  }
+  .duty p { font-size: 0.85rem; color: #3f3f46; line-height: 1.5; padding-top: 4px; }
+
+  /* НАВЫКИ */
+  #skills { background: white; }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px; max-width: 840px; width: 100%;
+  }
+  .skill-block { background: var(--bg); border: 1.5px solid #e4e4e7; border-radius: 18px; padding: 22px; }
+  .skill-block h3 {
+    font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 2px; color: var(--purple); margin-bottom: 14px;
+  }
+  .tag-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stag {
+    background: white; border: 1.5px solid #e4e4e7;
+    border-radius: 10px; padding: 6px 12px;
+    font-size: 0.8rem; font-weight: 500; transition: all 0.2s;
+  }
+  .stag:hover { background: #f5f3ff; border-color: var(--purple); color: var(--purple); }
+
+  /* ОБРАЗОВАНИЕ */
+  #edu { background: linear-gradient(160deg, #f0fdfa 0%, #f5f3ff 100%); }
+  .edu-card {
+    background: white; border-radius: 22px; padding: 36px;
+    max-width: 520px; width: 100%;
+    box-shadow: 0 8px 40px #14b8a60d; border: 1.5px solid #e4e4e7; text-align: center;
+  }
+  .edu-icon {
+    width: 68px; height: 68px; border-radius: 18px;
+    background: linear-gradient(135deg, var(--teal), #0d9488);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; margin: 0 auto 18px;
+  }
+  .edu-card h3 { font-size: 1rem; font-weight: 700; line-height: 1.5; margin-bottom: 14px; }
+  .edu-tags { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .edu-tag {
+    background: #f0fdfa; color: #0d9488; border: 1px solid #99f6e4;
+    font-size: 0.8rem; font-weight: 600; padding: 6px 14px; border-radius: 20px;
+  }
+
+  /* ФОРМАТ РАБОТЫ */
+  #work { background: white; }
+  .work-cards { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .wcard {
+    background: var(--bg); border: 2px solid #e4e4e7;
+    border-radius: 18px; padding: 26px 28px; text-align: center;
+    min-width: 190px; transition: all 0.25s;
+  }
+  .wcard:hover { border-color: var(--purple); box-shadow: 0 12px 30px #7c3aed12; transform: translateY(-4px); }
+  .wcard .wi { font-size: 2rem; margin-bottom: 10px; }
+  .wcard h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+  .wcard p { font-size: 0.8rem; color: var(--gray); }
+
+  /* КОНТАКТЫ */
+  #contact { background: linear-gradient(135deg, #18181b, #27272a); color: white; }
+  #contact .label { color: #a855f7; }
+  #contact h2 { color: white; }
+  #contact .sub { color: #a1a1aa; }
+  .contact-grid { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .ccard {
+    background: #27272a; border: 1px solid #3f3f46;
+    border-radius: 16px; padding: 20px 24px; text-align: center;
+    min-width: 150px; transition: all 0.2s;
+  }
+  .ccard:hover { border-color: var(--violet); transform: translateY(-4px); box-shadow: 0 12px 28px #a855f720; }
+  .ccard .ci { font-size: 1.5rem; margin-bottom: 8px; }
+  .ccard .cl { font-size: 0.68rem; color: #71717a; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 4px; }
+  .ccard .cv { font-size: 0.88rem; color: #e4e4e7; font-weight: 500; }
+  .cta {
+    margin-top: 32px;
+    background: linear-gradient(90deg, var(--purple), var(--pink));
+    color: white; border: none; padding: 15px 36px;
+    border-radius: 14px; font-size: 0.92rem; font-weight: 700;
+    cursor: pointer; font-family: 'Inter', sans-serif;
+    box-shadow: 0 8px 24px #7c3aed44; transition: all 0.2s;
+  }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 12px 32px #7c3aed60; }
+
+  @media (max-width: 600px) {
+    #hero h1 { font-size: 1.8rem; }
+    .topnav nav a { font-size: 0.7rem; padding: 5px 7px; }
+    .section { padding: 95px 18px 60px; }
+    .exp-card, .edu-card { padding: 22px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="logo">ЕК ✦</div>
+  <nav>
+    <a href="#hero">Обо мне</a>
+    <a href="#dirs">Работы</a>
+    <a href="#exp">Опыт</a>
+    <a href="#skills">Навыки</a>
+    <a href="#contact">Контакт</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="section" id="hero">
+  <div class="avatar-wrap">
+    <div class="avatar-ring">🎨</div>
+    <div class="status-dot"></div>
+  </div>
+  <p class="label">Портфолио</p>
+  <h1>Елизавета <span class="gradient-text">Корсакова</span></h1>
+  <p class="role">3D-художник · Иллюстратор · Дизайнер</p>
+  <div class="format-badge">🟢 Офис в Ярославле или удалённо</div>
+  <div class="chips">
+    <span class="chip">🖥 3D-моделирование</span>
+    <span class="chip">🖨 3D-печать</span>
+    <span class="chip">✏️ 2D-иллюстрации</span>
+    <span class="chip">🎨 Дизайн</span>
+    <span class="chip">🇬🇧 Английский B2</span>
+  </div>
+</section>
+
+<!-- НАПРАВЛЕНИЯ -->
+<section class="section" id="dirs">
+  <p class="label">Что я делаю</p>
+  <h2>Направления работы</h2>
+  <div class="divider"></div>
+  <div class="dirs-grid">
+    <div class="dir-card">
+      <span class="dir-icon">🏛</span>
+      <h3>3Д Художественное</h3>
+      <p>Художественные модели и сцены в Blender</p>
+    </div>
+    <div class="dir-card">
+      <span class="dir-icon">⚙️</span>
+      <h3>3Д Техническое</h3>
+      <p>Технические модели для производства</p>
+    </div>
+    <div class="dir-card">
+      <span class="dir-icon">🖨</span>
+      <h3>3Д Печать</h3>
+      <p>FDM-печать, калибровка, постобработка</p>
+    </div>
+    <div class="dir-card">
+      <span class="dir-icon">✏️</span>
+      <h3>2Д Иллюстрации</h3>
+      <p>Цифровые иллюстрации и графика</p>
+    </div>
+    <div class="dir-card">
+      <span class="dir-icon">🎨</span>
+      <h3>Дизайн</h3>
+      <p>Графический и визуальный дизайн</p>
+    </div>
+  </div>
+</section>
+
+<!-- ОПЫТ -->
+<section class="section" id="exp">
+  <p class="label">Карьера</p>
+  <h2>Опыт работы</h2>
+  <div class="divider"></div>
+  <div class="exp-card">
+    <div class="exp-header">
+      <div class="exp-icon">🏫</div>
+      <div>
+        <h3>Лаборант</h3>
+        <p class="place">ГПОУ ЯО Ярославский колледж управления и профессиональных технологий</p>
+      </div>
+    </div>
+    <div class="period-tag">📅 Октябрь 2025 — Июль 2026 · 10 месяцев</div>
+    <div class="duties">
+      <div class="duty">
+        <div class="duty-dot">🖥</div>
+        <p>Разработка 3D-моделей различной сложности в Blender для учебных и коммерческих целей</p>
+      </div>
+      <div class="duty">
+        <div class="duty-dot">🖨</div>
+        <p>Техническая подготовка 3D-моделей к печати на FDM-принтерах</p>
+      </div>
+      <div class="duty">
+        <div class="duty-dot">⚙️</div>
+        <p>Калибровка оборудования, выбор материалов, постобработка изделий</p>
+      </div>
+      <div class="duty">
+        <div class="duty-dot">🎤</div>
+        <p>Разработка и проведение экскурсий и выездных мероприятий по аддитивным технологиям для школьников</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- НАВЫКИ -->
+<section class="section" id="skills">
+  <p class="label">Компетенции</p>
+  <h2>Навыки</h2>
+  <div class="divider"></div>
+  <div class="skills-grid">
+    <div class="skill-block">
+      <h3>🖥 Программы</h3>
+      <div class="tag-wrap">
+        <span class="stag">Blender</span>
+        <span class="stag">Графические редакторы</span>
+        <span class="stag">Слайсеры FDM</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <h3>🖨 Производство</h3>
+      <div class="tag-wrap">
+        <span class="stag">FDM 3D-печать</span>
+        <span class="stag">Калибровка</span>
+        <span class="stag">Постобработка</span>
+        <span class="stag">Выбор материалов</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <h3>🎨 Творчество</h3>
+      <div class="tag-wrap">
+        <span class="stag">2D иллюстрации</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <h3>🌍 Языки</h3>
+      <div class="tag-wrap">
+        <span class="stag">🇬🇧 Английский — B2</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ОБРАЗОВАНИЕ -->
+<section class="section" id="edu">
+  <p class="label">Образование</p>
+  <h2>Учёба</h2>
+  <div class="divider"></div>
+  <div class="edu-card">
+    <div class="edu-icon">🎓</div>
+    <h3>ГПОУ ЯО «Ярославский колледж управления и профессиональных технологий»</h3>
+    <div class="edu-tags">
+      <span class="edu-tag">📅 Выпуск 2026</span>
+      <span class="edu-tag">🎓 Среднее специальное</span>
+    </div>
+  </div>
+</section>
+
+<!-- ФОРМАТ РАБОТЫ -->
+<section class="section" id="work">
+  <p class="label">Условия</p>
+  <h2>Формат работы</h2>
+  <div class="divider"></div>
+  <p class="sub">Открыта к предложениям — рассматриваю оба варианта</p>
+  <div class="work-cards">
+    <div class="wcard">
+      <div class="wi">🏢</div>
+      <h3>Офис</h3>
+      <p>Ярославль</p>
+    </div>
+    <div class="wcard">
+      <div class="wi">💻</div>
+      <h3>Удалённо</h3>
+      <p>Любой город и страна</p>
+    </div>
+    <div class="wcard">
+      <div class="wi">⚡</div>
+      <h3>Занятость</h3>
+      <p>Полная или частичная</p>
+    </div>
+  </div>
+</section>
+
+<!-- КОНТАКТЫ -->
+<section class="section" id="contact">
+  <p class="label">Связь</p>
+  <h2>Готова к сотрудничеству</h2>
+  <div class="divider"></div>
+  <p class="sub">Ищу работу в сфере 3D, иллюстрации и дизайна. Буду рада вашему предложению!</p>
+  <div class="contact-grid">
+    <div class="ccard">
+      <div class="ci">📍</div>
+      <div class="cl">Локация</div>
+      <div class="cv">Ярославль, Россия</div>
+    </div>
+    <div class="ccard">
+      <div class="ci">💼</div>
+      <div class="cl">hh.ru</div>
+      <div class="cv">Елизавета Корсакова</div>
+    </div>
+    <div class="ccard">
+      <div class="ci">📂</div>
+      <div class="cl">Портфолио</div>
+      <div class="cv">Google Drive</div>
+    </div>
+    <div class="ccard">
+      <div class="ci">🟢</div>
+      <div class="cl">Статус</div>
+      <div class="cv">Активно ищу работу</div>
+    </div>
+  </div>
+  <a href=https://drive.google.com/drive/folders/12vfycX8UIX2Rm0ch_grH__axKlQ3XcBM target="_blank">
+  <button class="cta">Посмотреть портфолио →</button>
+  </a>
+</section>
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const navLinks = document.querySelectorAll('.topnav nav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => l.style.color = '');
+        const id = e.target.getAttribute('id');
+        const active = document.querySelector(`.topnav nav a[href="#${id}"]`);
+        if (active) active.style.color = '#7C3AED';
+      }
+    });
+  }, { threshold: 0.5 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
